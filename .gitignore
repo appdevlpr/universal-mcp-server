@@ -1,0 +1,26 @@
+# Ignore logs
+logs
+*.log
+npm-debug.log*
+
+# Ignore OS-generated files
+.DS_Store
+Thumbs.db
+
+# Ignore node_modules folders in any subdirectory
+**/node_modules
+
+# Ignore private environment files in any subdirectory
+**/.env
+
+# .gitignore
+
+# Dependencies
+node_modules/
+
+# Session Data
+sessions/
+
+# Private Environment Variables - DO NOT COMMIT THIS FILE
+.env
+
