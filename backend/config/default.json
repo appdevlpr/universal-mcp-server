@@ -5,26 +5,10 @@
   },
   "services": {
     "whatsapp": {
-      "enabled": true,
-      "session_path": "./sessions/whatsapp_session"
-    }
-  }
-}
-
-#This section is for telegram
-{
-  "server": {
-    "port": 3000,
-    "mcp_endpoint": "/mcp"
-  },
-  "services": {
-    "whatsapp": {
-      "enabled": true,
-      "session_path": "./sessions/whatsapp_session"
+      "enabled": true
     },
     "telegram": {
-      "enabled": true,
-      "api_token": "YOUR_TELEGRAM_API_TOKEN_HERE" 
+      "enabled": true
     }
   }
 }

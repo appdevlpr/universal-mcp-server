@@ -1,64 +1,66 @@
-# Universal MCP Server
+# Universal MCP Server Framework
 
-An open-source, modular MCP (Model Context Protocol) server designed to connect Large Language Models to various real-world applications. This project provides a core engine and pluggable service connectors, starting with a powerful integration for WhatsApp.
+An open-source, modular MCP (Model Context Protocol) server designed to connect Large Language Models to various real-world applications. This project provides a core engine, pluggable service connectors, and a Vite+React frontend for testing.
+
+This monorepo contains:
+-   `/backend`: The Node.js MCP server.
+-   `/frontend`: A Vite+React control panel.
 
 ## Features
 
--   **Modular Architecture:** Easily extend the server by adding new service connectors (e.g., Telegram, Discord).
--   **Stateful WhatsApp Connection:** Uses `whatsapp-web.js` to connect to your personal WhatsApp account, maintaining the session so you don't have to scan the QR code on every restart.
--   **Standardized Tools:** Exposes application functionalities as well-defined MCP tools that any compatible AI agent can use.
--   **Configurable:** Easy setup via a simple configuration file.
+-   **Modular Architecture:** Easily add new service connectors (e.g., Discord, Slack).
+-   **Secure by Default:** Uses `.env` files to keep all secrets out of version control.
+-   **Stateful WhatsApp Connection:** Maintains your WhatsApp Web session.
+-   **Real-time Telegram Bot:** Connects instantly to the Telegram Bot API.
+-   **React Control Panel:** A simple UI to test your server's tools.
 
-## Getting Started
+## Project Setup
 
 ### Prerequisites
 
--   Node.js (v18 or higher)
--   A personal WhatsApp account
+-   Node.js (LTS version, e.g., v20.x)
+-   Git
 
-### Installation
+### Installation & Configuration
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/your-username/universal-mcp-server.git](https://github.com/your-username/universal-mcp-server.git)
-    cd universal-mcp-server
+    git clone <your-repo-url>
+    cd universal-mcp-project
     ```
 
-2.  **Install dependencies:**
+2.  **Set Up Backend:**
     ```bash
+    cd backend
     npm install
+    cp .env.example .env
     ```
+    Now, open `backend/.env` with a text editor (`nano .env`) and add your API keys.
 
-3.  **Configure:**
-    Copy the `config/default.json` file if you need to make changes. The default settings should work for a local setup.
-
-### Running the Server
-
-1.  **Start the server:**
+3.  **Set Up Frontend:**
     ```bash
-    npm start
+    cd ../frontend
+    npm install
+    cp .env.example .env
     ```
+    The default settings in `frontend/.env` should work for local development.
 
-2.  **Authenticate with WhatsApp:**
-    On the first run, a QR code will appear in your terminal. Scan it using the WhatsApp app on your phone (Settings > Linked Devices > Link a Device).
+## Running the Application
 
-3.  **Verify:**
-    Once connected, you will see a "WhatsApp Connector is ready!" message. Your MCP server is now running and ready to accept requests.
+You will need two separate terminal sessions for this.
 
-## Available Tools
+1.  **Start the Backend Server:**
+    Open your first terminal, navigate to the `backend` folder, and run:
+    ```bash
+    npm run dev
+    ```
+    On the first run for WhatsApp, a QR code will appear. Scan it with your phone.
 
-You can get a live list of all available tools and their required parameters by navigating to `http://localhost:3000/tools` in your browser.
+2.  **Start the Frontend App:**
+    Open a second terminal, navigate to the `frontend` folder, and run:
+    ```bash
+    npm run dev
+    ```
+    Open your web browser on your phone and go to the URL shown in the terminal (usually `http://localhost:5173`).
 
-**Example Tools (WhatsApp):**
-
--   `whatsapp.sendMessage(chatId, message)`
--   `whatsapp.getChats()`
-
-*(More tools to be added)*
-
-## How to Contribute
-
-We welcome contributions! If you would like to add a new service connector or improve an existing one, please see our contribution guidelines (you will need to create this file later).
-
----
-*Disclaimer: This project uses unofficial methods to connect to WhatsApp. This is against their Terms of Service and may put your account at risk of being banned. Use responsibly and at your own risk.*
+You should now see the control panel and be able to execute commands through your backend server.

@@ -1,18 +1,15 @@
 // src/services/telegramConnector.js
 const TelegramBot = require('node-telegram-bot-api');
-const config = require('config');
 
-// A security best practice is to load secrets from environment variables, not the config file.
-// You would use a package like 'dotenv' for this. We'll read from config for simplicity here.
-const token = config.get('services.telegram.api_token');
+// Read the secret token DIRECTLY from the environment variables
+const token = process.env.TELEGRAM_API_TOKEN;
 
 let bot;
 
-// 1. Initialize function: Connects to the Telegram API.
 async function initialize() {
-    if (!token || token === 'YOUR_TELEGRAM_API_TOKEN_HERE') {
-        console.warn('⚠️ Telegram Connector: API token not found. Skipping initialization.');
-        return false; // Signal that initialization failed.
+    if (!token) { // Check if the token was provided in the .env file
+        console.warn('⚠️ Telegram Connector: TELEGRAM_API_TOKEN not found in .env file. Skipping initialization.');
+        return false;
     }
     console.log('Initializing Telegram Connector...');
     bot = new TelegramBot(token, { polling: true }); // Polling for messages

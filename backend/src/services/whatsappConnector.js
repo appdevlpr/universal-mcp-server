@@ -1,22 +1,23 @@
 // src/services/whatsappConnector.js
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
-const config = require('config');
+
+// Read the session name from environment variables to build the path
+const sessionName = process.env.WHATSAPP_SESSION_NAME;
 
 let client;
 
-// 1. Initialize function: Called by the Tool Registry to start the service
 async function initialize() {
     console.log('Initializing WhatsApp Connector...');
     client = new Client({
         authStrategy: new LocalAuth({
-            dataPath: config.get('services.whatsapp.session_path')
+            // Use the session name from .env to create a unique session folder
+            dataPath: `./sessions/${sessionName}`
         }),
         puppeteer: {
-            args: ['--no-sandbox'] // Important for running in some environments
+            args: ['--no-sandbox']
         }
     });
-
     client.on('qr', qr => {
         console.log('--- SCAN WHATSAPP QR CODE ---');
         qrcode.generate(qr, { small: true });
