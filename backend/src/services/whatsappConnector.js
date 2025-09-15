@@ -2,6 +2,8 @@
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 
+
+
 // Read the session name from environment variables to build the path
 const sessionName = process.env.WHATSAPP_SESSION_NAME;
 
@@ -15,7 +17,11 @@ async function initialize() {
             dataPath: `./sessions/${sessionName}`
         }),
         puppeteer: {
-            args: ['--no-sandbox']
+            executablePath: '/usr/bin/chromium', // Make sure this path is correct for your system!
+            args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox'
+            ]
         }
     });
     client.on('qr', qr => {

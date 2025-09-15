@@ -1,30 +1,29 @@
-// src/core/toolRegistry.js
 const config = require('config');
 const whatsappConnector = require('../services/whatsappConnector');
+const telegramConnector = require('../services/telegramConnector');
 
 const toolImplementations = new Map();
 let toolManifest = [];
-7
-// This is where you would add logic to load other connectors
+
 const connectors = {
-    'whatsapp': whatsappConnector
+    'whatsapp': whatsappConnector,
     'telegram': telegramConnector
-    // 'telegram': telegramConnector // For the future
 };
 
 async function loadTools() {
     console.log('Loading tools from enabled services...');
     for (const serviceName in connectors) {
-        if (config.get(`services.${serviceName}.enabled`)) {
+        if (config.has(`services.${serviceName}`) && config.get(`services.${serviceName}.enabled`)) {
             const connector = connectors[serviceName];
-            await connector.initialize();
+            const isInitialized = await connector.initialize();
             
-            // Register tools and their implementation functions
-            connector.tools.forEach(tool => {
-                toolManifest.push(tool);
-                toolImplementations.set(tool.name, connector.implementations[tool.name]);
-            });
-            console.log(`   - Loaded ${connector.tools.length} tools from ${serviceName}`);
+            if (isInitialized) {
+                connector.tools.forEach(tool => {
+                    toolManifest.push(tool);
+                    toolImplementations.set(tool.name, connector.implementations[tool.name]);
+                });
+                console.log(`   -> Loaded ${connector.tools.length} tools from ${serviceName}`);
+            }
         }
     }
 }
